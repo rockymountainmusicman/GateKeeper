@@ -142,7 +142,7 @@ void GateCurve::paint (juce::Graphics& g)
     a = a.withSizeKeepingCentre (juce::jmin (a.getWidth(), a.getHeight()), juce::jmin (a.getWidth(), a.getHeight()));
     g.setColour (well);
     g.fillRect (a);
-    constexpr float lo = GateDisplay::kFloorDb;
+    static constexpr float lo = GateDisplay::kFloorDb;   // static: Visual C++ would want it captured below
     auto px = [&a] (float db) { return juce::jmap (db, lo, 0.0f, a.getX(), a.getRight()); };
     auto py = [&a] (float db) { return juce::jmap (juce::jlimit (lo, 0.0f, db), lo, 0.0f, a.getBottom(), a.getY()); };
     g.setColour (juce::Colour (0x18ffffff));
