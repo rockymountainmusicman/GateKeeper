@@ -1,6 +1,6 @@
 # GateKeeper
 
-Gate, expander and ducker with a live display. A uFx plugin, built as a VST3 and a standalone app with JUCE 8.
+Gate, expander and ducker with a live display. An Umberfield plugin, built as a VST3 and a standalone app with JUCE 8.
 This is an independent design. It is not affiliated with or endorsed by any other plugin maker.
 
 ![GateKeeper](docs/GateKeeper.png)
@@ -47,7 +47,7 @@ name is green while the gate is open (amber while a Ducker is ducking).
 ## Presets
 Eleven factory presets plus Default (Kick Tight, Snare Gate, Toms Natural, Vocal Cleanup, High-Gain Guitar Noise, Overheads Expand, Bass
 Expander, Gated Reverb, Voice-Over Duck, Sidechain Pump, Kick Trigger) and your own: **Save** writes
-`Documents / uFx Presets / GateKeeper / <name>.ufxpreset`. Presets marked *(key)* expect the external sidechain.
+`Documents / Umberfield Presets / GateKeeper / <name>.ufxpreset`. Presets marked *(key)* expect the external sidechain.
 
 ## Notes
 * Mono and stereo. The sidechain input is optional and off by default, so hosts that do not route sidechains (and The Modular DAW)
@@ -59,12 +59,12 @@ Expander, Gated Reverb, Voice-Over Duck, Sidechain Pump, Kick Trigger) and your 
 
 Every push builds all three on GitHub. Open the run under **Actions** and download from its artifacts:
 
-- **GateKeeper-Windows** (from *Build*): run `GateKeeper-Setup.exe`. The VST3 goes to `C:\Program Files\Common Files\VST3\uFx Audio`, the app to
-  `C:\Program Files\uFx Audio`, with a Desktop shortcut if you want one.
-  A copy from before the uFx Audio folder is removed. The bare VST3 is in the download too.
+- **GateKeeper-Windows** (from *Build*): run `GateKeeper-Setup.exe`. The VST3 goes to `C:\Program Files\Common Files\VST3\Umberfield Audio`, the app to
+  `C:\Program Files\Umberfield Audio`, with a Desktop shortcut if you want one.
+  A copy from before the Umberfield Audio folder is removed. The bare VST3 is in the download too.
 - **GateKeeper-Mac** (from *Build Mac*): open `GateKeeper-Mac.pkg`, for Intel and Apple Silicon, macOS 11 or later. It installs the VST3, the Audio
-  Unit (Logic, GarageBand), and the app in *Applications / uFx Audio* with a Desktop shortcut if you want one. It is not signed with an Apple developer account, so the first time macOS
+  Unit (Logic, GarageBand), and the app in *Applications / Umberfield Audio* with a Desktop shortcut if you want one. It is not signed with an Apple developer account, so the first time macOS
   blocks it: open *System Settings > Privacy & Security* and click *Open Anyway*.
-- **GateKeeper-Linux** (from *Build*): unpack `GateKeeper-Linux.tar.gz` and run `./install.sh`. The VST3 goes to `~/.vst3/uFx Audio`, the app to
+- **GateKeeper-Linux** (from *Build*): unpack `GateKeeper-Linux.tar.gz` and run `./install.sh`. The VST3 goes to `~/.vst3/Umberfield Audio`, the app to
   the applications menu, with a Desktop shortcut if you want one.
   `./install.sh --uninstall` removes it. Built on Ubuntu 24.04 (needs glibc 2.39 or later).
