@@ -1,5 +1,6 @@
 #include "PluginProcessor.h"
 #include "PluginEditor.h"
+#include "bookends/BookendsStrip.h"
 
 using APF = juce::AudioParameterFloat;
 
@@ -47,7 +48,7 @@ GateKeeperProcessor::GateKeeperProcessor()
                           .withInput  ("Input",     juce::AudioChannelSet::stereo(), true)
                           .withOutput ("Output",    juce::AudioChannelSet::stereo(), true)
                           .withInput  ("Sidechain", juce::AudioChannelSet::stereo(), false)),
-      apvts (*this, nullptr, "STATE", createLayout())
+      apvts (*this, nullptr, "STATE", umberfield::Bookends::with (createLayout()))
 {
 }
 
@@ -89,6 +90,7 @@ gk::Params GateKeeperProcessor::readParams() const
 
 void GateKeeperProcessor::prepareToPlay (double sampleRate, int)
 {
+    bookends.prepare (sampleRate);
     gate.update (readParams());
     gate.prepare (sampleRate);
     setLatencySamples (gate.latencySamples());
@@ -98,6 +100,7 @@ void GateKeeperProcessor::prepareToPlay (double sampleRate, int)
 
 void GateKeeperProcessor::processBlock (juce::AudioBuffer<float>& buffer, juce::MidiBuffer&)
 {
+    const auto bookended = bookends.around (buffer);
     juce::ScopedNoDenormals noDenormals;
     auto main = getBusBuffer (buffer, true, 0);
     const int n = buffer.getNumSamples(), nch = main.getNumChannels();
@@ -189,7 +192,7 @@ void GateKeeperProcessor::applyPreset (int index)
 {
     const auto& t = presetTable();
     if (! juce::isPositiveAndBelow (index, (int) t.size())) return;
-    for (auto* prm : getParameters())
+    for (auto* prm : umberfield::Bookends::others (getParameters()))
         if (auto* p = dynamic_cast<juce::RangedAudioParameter*> (prm))
             if (p->paramID != "output") p->setValueNotifyingHost (p->getDefaultValue());
     for (const auto& kv : t[(size_t) index].values)
@@ -197,7 +200,7 @@ void GateKeeperProcessor::applyPreset (int index)
             p->setValueNotifyingHost (p->convertTo0to1 (kv.second));
 }
 
-juce::AudioProcessorEditor* GateKeeperProcessor::createEditor() { return new GateKeeperEditor (*this); }
+juce::AudioProcessorEditor* GateKeeperProcessor::createEditor() { return umberfield::withBookends (new GateKeeperEditor (*this), apvts); }
 
 void GateKeeperProcessor::getStateInformation (juce::MemoryBlock& dest)
 {
@@ -206,6 +209,7 @@ void GateKeeperProcessor::getStateInformation (juce::MemoryBlock& dest)
 
 void GateKeeperProcessor::setStateInformation (const void* data, int size)
 {
+    bookends.off();   // songs from before Bookends open without it
     if (auto xml = getXmlFromBinary (data, size))
         if (xml->hasTagName (apvts.state.getType()))
             apvts.replaceState (juce::ValueTree::fromXml (*xml));

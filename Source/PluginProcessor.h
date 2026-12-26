@@ -2,6 +2,7 @@
 
 #include <juce_audio_processors/juce_audio_processors.h>
 #include "dsp/GateDsp.h"
+#include "bookends/Bookends.h"
 
 // GateKeeper: gate, expander and ducker with hysteresis, hold, lookahead, sidechain filters and an external key input
 // (see dsp/GateDsp.h).
@@ -34,6 +35,7 @@ public:
     void setStateInformation (const void*, int) override;
 
     juce::AudioProcessorValueTreeState apvts;
+    umberfield::Bookends bookends { *this, apvts };   // the pedal's booster and Fetzer Valve, around the whole plugin
     static juce::AudioProcessorValueTreeState::ParameterLayout createLayout();
 
     int getNumPresets() const;
